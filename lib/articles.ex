@@ -9,7 +9,6 @@ defmodule Bonfire.Articles do
   articles lives here: the schema and the ActivityPub `Article` federation.
   """
   use Arrows
-  import Untangle
   use Bonfire.Common.Utils
   use Bonfire.Common.Repo
   alias Bonfire.Articles.Article
