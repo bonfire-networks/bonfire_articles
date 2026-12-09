@@ -143,7 +143,8 @@
     data-main-object={@viewing_main_object}
     class={
       "group article flex flex-col previewable_activity cursor-pointer overflow-hidden -mx-card [.recent-articles_&]:px-0 [.recent-articles_&]:bg-transparent [.recent-articles_&]:overflow-visible [.recent-articles>&]:focus-visible:rounded-selector [.recent-articles>&]:focus-visible:outline-2 [.recent-articles>&]:focus-visible:outline-solid [.recent-articles>&]:focus-visible:outline-primary [.recent-articles>&]:focus-visible:outline-offset-4",
-      "!mx-0 px-4": @showing_within == :widget,
+      # widget cards (Spotlight, trending) already pad by p-card: padding here too indented the article past the avatar
+      "!mx-0": @showing_within == :widget,
       # a quoted article sits inside the quote's border: the pull to the feed card's edges would put its text outside it
       "!mx-0": @showing_within == :quote_preview
     }
