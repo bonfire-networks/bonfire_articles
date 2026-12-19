@@ -19,7 +19,14 @@ defmodule Bonfire.UI.Articles.WidgetRecentArticlesLive do
 
   @doc "Delegates to the cached `Bonfire.Articles.list_recent/2`; wraps in the UI's `[articles: …]` shape."
   def load(current_user, limit \\ 5),
-    do: [articles: Bonfire.Articles.list_recent(current_user, limit)]
+    do: [
+      articles:
+        Bonfire.Articles.list_recent(current_user, limit,
+          # a failed load shows no articles, instead of taking the page down
+          guard: true,
+          fallback: []
+        )
+    ]
 
   @doc "Busts the recent-articles cache for the current viewer (recomputed lazily on next read)."
   def handle_event("reset_recent_articles", params, socket) do
