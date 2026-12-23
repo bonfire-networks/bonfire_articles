@@ -28,23 +28,15 @@
         </h1>
     {/case}
 
-    {!-- Lead/summary, or the CW toggle --}
+    {!-- Lead/summary (under a CW, `ActivityLive` shows it as the warning) --}
     {#case e(post_content(@object), :summary, nil)}
-      {#match summary when is_binary(summary) and summary != ""}
-        {#if @cw == true and e(post_content(@object), :html_body, nil)}
-          <Bonfire.UI.Social.Activity.CWLive
-            cw={@cw}
-            activity_component_id={@activity_component_id}
-            summary={summary}
-          />
-        {#else}
-          <div
-            data-role="summary"
-            class="translatable text-lg tracking-tight text-base-content max-w-prose"
-          >
-            {rich(summary, skip_markdown: @is_remote, __unsafe__: !@is_remote)}
-          </div>
-        {/if}
+      {#match summary when is_binary(summary) and summary != "" and @cw != true}
+        <div
+          data-role="summary"
+          class="translatable text-lg tracking-tight text-base-content max-w-prose"
+        >
+          {rich(summary, skip_markdown: @is_remote, __unsafe__: !@is_remote)}
+        </div>
       {#match _}
     {/case}
 
@@ -107,6 +99,7 @@
               maybe_apply(Bonfire.Files.InlineMedia, :url_map_for, [@activity, @object], fallback_return: %{})}
             body_parts={@body_parts}
             cw={@cw}
+            behind_warning
           />
       {/case}
     </div>
