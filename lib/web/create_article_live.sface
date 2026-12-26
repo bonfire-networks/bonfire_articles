@@ -23,7 +23,6 @@
   preview_boundary_for_id={@preview_boundary_for_id}
   preview_boundary_for_username={@preview_boundary_for_username}
   preview_boundary_verbs={@preview_boundary_verbs}
-  custom_emojis={@custom_emojis}
   quoted_url={@quoted_url}
   textarea_container_class={@textarea_container_class}
   textarea_container_class_alpine={@textarea_container_class_alpine}

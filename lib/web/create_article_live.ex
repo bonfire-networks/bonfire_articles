@@ -30,7 +30,6 @@ defmodule Bonfire.UI.Articles.CreateArticleLive do
   prop preview_boundary_for_id, :any, default: nil
   prop preview_boundary_for_username, :any, default: nil
   prop preview_boundary_verbs, :list, default: []
-  prop custom_emojis, :any, default: []
   prop quoted_url, :string, default: nil
   prop textarea_container_class, :css_class
   prop textarea_container_class_alpine, :string
