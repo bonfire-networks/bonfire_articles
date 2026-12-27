@@ -30,44 +30,23 @@
                           e(object, :media, nil)
                       )}
                       {#match {primary_image, _files}}
-                        {#case article_permalink(object)}
-                          {#match permalink when is_binary(permalink)}
-                            <div
-                              id={article_preview_id(activity, object)}
-                              data-href={permalink}
-                              phx-hook="Bonfire.UI.Common.PreviewContentLive#PreviewActivity"
-                              class="previewable_activity py-2.5 cursor-pointer focus-visible:rounded-selector focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-4"
-                              tabIndex="0"
-                            >
-                              <Bonfire.UI.Common.OpenPreviewLive
-                                href={permalink}
-                                parent_id={article_preview_id(activity, object)}
-                                open_btn_text=""
-                                title_text={article_title(object)}
-                                modal_assigns={article_preview_modal_assigns(activity, object, permalink)}
-                                root_assigns={[page_title: l("Discussion")]}
-                              />
-                              <Bonfire.UI.Articles.ArticleLive
-                                object={object}
-                                activity={activity}
-                                subject={subject}
-                                primary_image={primary_image}
-                                image_position={@image_position}
-                                showing_within={:widget}
-                              />
-                            </div>
-                          {#match _}
-                            <div class="py-2.5">
-                              <Bonfire.UI.Articles.ArticleLive
-                                object={object}
-                                activity={activity}
-                                subject={subject}
-                                primary_image={primary_image}
-                                image_position={@image_position}
-                                showing_within={:widget}
-                              />
-                            </div>
-                        {/case}
+                        <Bonfire.UI.Common.PreviewCardLive
+                          card_id={article_preview_id(activity, object)}
+                          object={object}
+                          activity={activity}
+                          title_text={article_title(object)}
+                          tabindex="0"
+                          class="previewable_activity py-2.5 cursor-pointer focus-visible:rounded-selector focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-4"
+                        >
+                          <Bonfire.UI.Articles.ArticleLive
+                            object={object}
+                            activity={activity}
+                            subject={subject}
+                            primary_image={primary_image}
+                            image_position={@image_position}
+                            showing_within={:widget}
+                          />
+                        </Bonfire.UI.Common.PreviewCardLive>
                     {/case}
                   </StatefulComponent>
                 {#match _}

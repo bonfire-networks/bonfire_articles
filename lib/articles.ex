@@ -135,7 +135,8 @@ defmodule Bonfire.Articles do
            as_circle_opts ++
              [
                paginate: %{limit: limit},
-               preload: [:with_post_content, :with_subject, :with_media],
+               # only what the widget's cards show: what their preview needs besides is loaded when it opens
+               preload: [:with_post_content, :with_media],
                # loaded as a circle, not a user, so no viewer for `Activities` to match subjects against
                skip_err: true
              ]
