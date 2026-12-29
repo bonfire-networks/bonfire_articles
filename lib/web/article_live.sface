@@ -172,11 +172,7 @@
               data-role="summary"
               class="text-base tracking-tight [.recent-articles_&]:line-clamp-3 [.recent-articles_&]:wrap-anywhere [.recent-articles_&]:text-pretty [.recent-articles_&]:text-muted"
             >
-              {maybe_truncate(
-                Bonfire.Common.Text.text_only(Bonfire.Common.Text.maybe_markdown_to_html(excerpt)),
-                false,
-                280
-              )}
+              {Bonfire.Common.Text.excerpt(excerpt, 280, "…", skip_markdown: @is_remote)}
             </div>
           {#match _}
         {/case}
