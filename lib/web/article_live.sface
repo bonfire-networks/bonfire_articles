@@ -164,13 +164,17 @@
             </div>
         {/case}
 
-        {!-- Short excerpt only (never body text under a CW); full article opens in the preview modal --}
-        {#case e(post_content(@object), :summary, nil) ||
-            (@cw != true and e(post_content(@object), :html_body, nil))}
+        {!-- Short excerpt only; full article opens in the preview modal. Under a CW, `ActivityLive` shows the summary as the warning, so this is the body's excerpt, hidden until the warning's Show --}
+        {#case (@cw != true && e(post_content(@object), :summary, nil)) ||
+            e(post_content(@object), :html_body, nil)}
           {#match excerpt when is_binary(excerpt) and excerpt != ""}
             <div
+              id={if @cw == true, do: "content_#{@activity_component_id}"}
               data-role="summary"
-              class="text-base tracking-tight [.recent-articles_&]:line-clamp-3 [.recent-articles_&]:wrap-anywhere [.recent-articles_&]:text-pretty [.recent-articles_&]:text-muted"
+              class={
+                "text-base tracking-tight [.recent-articles_&]:line-clamp-3 [.recent-articles_&]:wrap-anywhere [.recent-articles_&]:text-pretty [.recent-articles_&]:text-muted",
+                hidden: @cw == true
+              }
             >
               {Bonfire.Common.Text.excerpt(excerpt, 280, "…", skip_markdown: @is_remote)}
             </div>
